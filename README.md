@@ -1,101 +1,148 @@
-# TaskManagementSystem
+# 🚀 Secure Task Management System
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+A comprehensive full-stack task management application built with NX monorepo architecture, featuring secure role-based access control (RBAC), modern UI, and scalable backend infrastructure.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+## 📋 Overview
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/angular-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+The Secure Task Management System is a modern web application that enables organizations to manage tasks efficiently with granular permission controls. Built using an NX monorepo architecture, it provides a scalable foundation for enterprise-level task management.
 
-## Run tasks
+### Key Features
 
-To run the dev server for your app, use:
+- **Role-Based Access Control**: Three-tier role system (Admin, Manager, User)
+- **Secure Authentication**: JWT-based authentication with automatic token refresh
+- **Real-time Updates**: Live task status updates across the organization
+- **Responsive Design**: Mobile-first design with Material Design components
+- **Scalable Architecture**: Microservices-ready with clear separation of concerns
 
-```sh
-npx nx serve frontend
+## 🏗️ Architecture
+
+### Technology Stack
+
+#### Frontend
+- **Framework**: Angular 19 with standalone components
+- **State Management**: NgRx with Entity Adapter
+- **UI Library**: Angular Material 19
+- **Styling**: SCSS with responsive design
+- **HTTP Client**: Angular HTTP client with interceptors
+
+#### Backend
+- **Framework**: NestJS 10
+- **Database**: SQLite (development) / PostgreSQL (production ready)
+- **ORM**: TypeORM with decorators
+- **Authentication**: JWT with Passport.js
+- **Validation**: Class-validator and class-transformer
+
+#### DevOps & Tooling
+- **Monorepo**: NX 21 with distributed task execution
+- **Package Manager**: npm with workspaces
+- **Code Quality**: ESLint + Prettier
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm 9+
+- Git
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd task-management-system
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the backend server**
+   ```bash
+   npm run serve:backend
+   ```
+
+4. **Start the frontend application**
+   ```bash
+   # In a new terminal
+   npm run serve:frontend
+   ```
+
+5. **Access the application**
+   - Frontend: http://localhost:4200
+   - Backend API: http://localhost:3000
+
+### Demo Accounts
+
+The system comes pre-configured with demo accounts:
+
+| Role | Email | Password | Capabilities |
+|------|--------|----------|--------------|
+| Admin | admin@taskmanager.com | admin123 | Full system access, user management |
+| Manager | manager@taskmanager.com | manager123 | Task management, team oversight |
+| User | user@taskmanager.com | user123 | Create and manage own tasks |
+
+## 📚 Additional Documentation
+
+- **[API Documentation](./API.md)** - Complete API endpoint reference
+- **[Data Models & Access Control](./DATA_MODELS.md)** - Database schemas and RBAC design
+
+## 🔐 Access Control Summary
+
+### Role Capabilities
+- **Admin**: Full system access, user management, all tasks
+- **Manager**: Team management, task assignment, reports
+- **User**: Personal task management, basic dashboard
+
+### Security Features
+- JWT-based authentication with role-based claims
+- Frontend and backend route protection
+- Component-level permission controls
+- Soft delete for data integrity
+- Input validation and sanitization
+
+## 🛠️ Development Commands
+
+```bash
+# Start backend
+npm run serve:backend
+
+# Start frontend  
+npm run serve:frontend
+
+# Run tests
+npm run test
+
+# Build for production
+npm run build
+
+# Lint code
+npm run lint
 ```
 
-To create a production bundle:
+## 🚀 Future Enhancements
 
-```sh
-npx nx build frontend
-```
+### Immediate (Next Sprint)
+- [ ] Drag & Drop Kanban Board
+- [ ] Dark Mode Theme
+- [ ] Real-time Task Updates
+- [ ] File Attachments
+- [ ] Task Comments & Collaboration
 
-To see all available targets to run for a project, run:
+### Medium Term
+- [ ] Advanced Filtering & Search
+- [ ] Time Tracking
+- [ ] Email Notifications
+- [ ] Mobile App
+- [ ] Advanced Analytics
 
-```sh
-npx nx show project frontend
-```
+### Long Term
+- [ ] Microservices Architecture
+- [ ] Multi-tenant Support
+- [ ] Third-party Integrations
+- [ ] Machine Learning Insights
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+---
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Add new projects
-
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
-
-Use the plugin's generator to create new projects.
-
-To generate a new application, use:
-
-```sh
-npx nx g @nx/angular:app demo
-```
-
-To generate a new library, use:
-
-```sh
-npx nx g @nx/angular:lib mylib
-```
-
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
-
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Set up CI!
-
-### Step 1
-
-To connect to Nx Cloud, run the following command:
-
-```sh
-npx nx connect
-```
-
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/angular-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+**Built with ❤️ using NX, Angular, and NestJS**
